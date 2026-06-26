@@ -24,12 +24,13 @@ This command adds features or makes updates to existing application.
    - Check dependencies
 
 3. **Present Plan to User** (for major changes)
+
    ```
    "To add admin panel:
    - New files: admin routes, components, and access control
    - Updates: navigation, auth middleware
    - Scope: moderate (touches auth + routing)
-   
+
    Should I start?"
    ```
 

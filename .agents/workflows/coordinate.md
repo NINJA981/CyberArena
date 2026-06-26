@@ -46,11 +46,11 @@ RULES:
 
 ## Expected Output
 
-| Deliverable | Description |
-|-------------|-------------|
-| Worker Dispatch | List of agents invoked with task descriptions |
-| Synthesis Report | Consolidated findings with YOUR analysis |
-| Action Items | Specific next steps with file paths |
+| Deliverable      | Description                                   |
+| ---------------- | --------------------------------------------- |
+| Worker Dispatch  | List of agents invoked with task descriptions |
+| Synthesis Report | Consolidated findings with YOUR analysis      |
+| Action Items     | Specific next steps with file paths           |
 
 ---
 

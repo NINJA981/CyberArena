@@ -9,13 +9,13 @@ description: Astro static site template principles. Content-focused websites, bl
 
 ## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Framework | Astro 6.x |
-| Content | MDX + Content Collections (Content Layer API) |
-| Styling | Tailwind CSS v4 (@tailwindcss/vite) |
-| Integrations | Sitemap, RSS, SEO |
-| Output | Static/SSG |
+| Component    | Technology                                    |
+| ------------ | --------------------------------------------- |
+| Framework    | Astro 6.x                                     |
+| Content      | MDX + Content Collections (Content Layer API) |
+| Styling      | Tailwind CSS v4 (@tailwindcss/vite)           |
+| Integrations | Sitemap, RSS, SEO                             |
+| Output       | Static/SSG                                    |
 
 ---
 
@@ -40,12 +40,12 @@ project-name/
 
 ## Key Concepts
 
-| Concept | Description |
-|---------|-------------|
-| Content Layer API | Collections defined in `src/content.config.ts` with `loader`s (glob/file) + Zod schemas |
-| Islands Architecture | Partial hydration for interactivity |
-| Zero JS by default | Static HTML unless needed |
-| MDX Support | Markdown with components |
+| Concept              | Description                                                                             |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| Content Layer API    | Collections defined in `src/content.config.ts` with `loader`s (glob/file) + Zod schemas |
+| Islands Architecture | Partial hydration for interactivity                                                     |
+| Zero JS by default   | Static HTML unless needed                                                               |
+| MDX Support          | Markdown with components                                                                |
 
 ---
 
@@ -61,12 +61,12 @@ project-name/
 
 ## Deployment
 
-| Platform | Method |
-|----------|--------|
-| Vercel | Auto-detected |
-| Netlify | Auto-detected |
-| Cloudflare Pages | Auto-detected |
-| GitHub Pages | Build + deploy action |
+| Platform         | Method                |
+| ---------------- | --------------------- |
+| Vercel           | Auto-detected         |
+| Netlify          | Auto-detected         |
+| Cloudflare Pages | Auto-detected         |
+| GitHub Pages     | Build + deploy action |
 
 ---
 

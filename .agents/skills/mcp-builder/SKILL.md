@@ -19,11 +19,11 @@ Model Context Protocol - standard for connecting AI systems with external tools 
 
 ### Core Concepts
 
-| Concept | Purpose |
-|---------|---------|
-| **Tools** | Functions AI can call |
-| **Resources** | Data AI can read |
-| **Prompts** | Pre-defined prompt templates |
+| Concept       | Purpose                      |
+| ------------- | ---------------------------- |
+| **Tools**     | Functions AI can call        |
+| **Resources** | Data AI can read             |
+| **Prompts**   | Pre-defined prompt templates |
 
 ---
 
@@ -43,9 +43,9 @@ my-mcp-server/
 
 ### Transport Types
 
-| Type | Use |
-|------|-----|
-| **stdio** | Local, CLI-based |
+| Type                | Use                                                             |
+| ------------------- | --------------------------------------------------------------- |
+| **stdio**           | Local, CLI-based                                                |
 | **Streamable HTTP** | Remote/web servers (replaced the deprecated HTTP+SSE transport) |
 
 > The current spec (2025-06-18) defines two standard transports: stdio and Streamable HTTP. WebSocket is not a standard transport. Validate the `Origin` header on Streamable HTTP servers.
@@ -56,21 +56,21 @@ my-mcp-server/
 
 ### Good Tool Design
 
-| Principle | Description |
-|-----------|-------------|
-| Clear name | Action-oriented (get_weather, create_user) |
-| Single purpose | One thing well |
-| Validated input | Schema with types and descriptions |
-| Structured output | Predictable response format |
+| Principle         | Description                                |
+| ----------------- | ------------------------------------------ |
+| Clear name        | Action-oriented (get_weather, create_user) |
+| Single purpose    | One thing well                             |
+| Validated input   | Schema with types and descriptions         |
+| Structured output | Predictable response format                |
 
 ### Input Schema Design
 
-| Field | Required? |
-|-------|-----------|
-| Type | Yes - object |
-| Properties | Define each param |
-| Required | List mandatory params |
-| Description | Human-readable |
+| Field       | Required?             |
+| ----------- | --------------------- |
+| Type        | Yes - object          |
+| Properties  | Define each param     |
+| Required    | List mandatory params |
+| Description | Human-readable        |
 
 ---
 
@@ -78,19 +78,19 @@ my-mcp-server/
 
 ### Resource Types
 
-| Type | Use |
-|------|-----|
-| Static | Fixed data (config, docs) |
-| Dynamic | Generated on request |
-| Template | URI with parameters |
+| Type     | Use                       |
+| -------- | ------------------------- |
+| Static   | Fixed data (config, docs) |
+| Dynamic  | Generated on request      |
+| Template | URI with parameters       |
 
 ### URI Patterns
 
-| Pattern | Example |
-|---------|---------|
-| Fixed | `docs://readme` |
-| Parameterized | `users://{userId}` |
-| Collection | `files://project/*` |
+| Pattern       | Example             |
+| ------------- | ------------------- |
+| Fixed         | `docs://readme`     |
+| Parameterized | `users://{userId}`  |
+| Collection    | `files://project/*` |
 
 ---
 
@@ -98,11 +98,11 @@ my-mcp-server/
 
 ### Error Types
 
-| Situation | Response |
-|-----------|----------|
-| Invalid params | Validation error message |
-| Not found | Clear "not found" |
-| Server error | Generic error, log details |
+| Situation      | Response                   |
+| -------------- | -------------------------- |
+| Invalid params | Validation error message   |
+| Not found      | Clear "not found"          |
+| Server error   | Generic error, log details |
 
 ### Best Practices
 
@@ -117,11 +117,11 @@ my-mcp-server/
 
 ### Supported Types
 
-| Type | Encoding |
-|------|----------|
-| Text | Plain text |
+| Type   | Encoding           |
+| ------ | ------------------ |
+| Text   | Plain text         |
 | Images | Base64 + MIME type |
-| Files | Base64 + MIME type |
+| Files  | Base64 + MIME type |
 
 ---
 
@@ -145,11 +145,11 @@ my-mcp-server/
 
 ### Client Config (Claude Desktop, Claude Code, IDEs)
 
-| Field | Purpose |
-|-------|---------|
+| Field   | Purpose                           |
+| ------- | --------------------------------- |
 | command | Executable to run (stdio servers) |
-| args | Command arguments |
-| env | Environment variables |
+| args    | Command arguments                 |
+| env     | Environment variables             |
 
 > MCP is multi-client — the same server works across Claude Desktop, Claude Code, and IDE hosts. Remote (Streamable HTTP) servers authenticate via OAuth rather than a local command.
 
@@ -159,12 +159,12 @@ my-mcp-server/
 
 Worth using in modern servers (spec 2025-06-18):
 
-| Feature | Purpose |
-|---------|---------|
-| Tool annotations | Hint read-only/destructive behavior to the client |
-| Structured content / `outputSchema` | Typed, predictable tool results |
-| Resource links | Return references to resources from tool results |
-| OAuth | Auth for remote/Streamable HTTP servers |
+| Feature                             | Purpose                                           |
+| ----------------------------------- | ------------------------------------------------- |
+| Tool annotations                    | Hint read-only/destructive behavior to the client |
+| Structured content / `outputSchema` | Typed, predictable tool results                   |
+| Resource links                      | Return references to resources from tool results  |
+| OAuth                               | Auth for remote/Streamable HTTP servers           |
 
 ---
 
@@ -172,11 +172,11 @@ Worth using in modern servers (spec 2025-06-18):
 
 ### Test Categories
 
-| Type | Focus |
-|------|-------|
-| Unit | Tool logic |
-| Integration | Full server |
-| Contract | Schema validation |
+| Type        | Focus             |
+| ----------- | ----------------- |
+| Unit        | Tool logic        |
+| Integration | Full server       |
+| Contract    | Schema validation |
 
 ---
 

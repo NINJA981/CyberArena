@@ -20,13 +20,13 @@ Long sessions (30+ turns) cause context degradation — the AI loses track of ea
 
 ## When to Compress
 
-| Signal | Action |
-|---|---|
-| Session has 20+ turns | Consider proactive compression |
-| Agent repeats earlier suggestions | Context is saturated — compress now |
-| User says "we already discussed this" | Compress immediately |
-| Switching to a new phase of work | Compress the completed phase |
-| Large tool output (500+ lines) | Micro-compact the output |
+| Signal                                | Action                              |
+| ------------------------------------- | ----------------------------------- |
+| Session has 20+ turns                 | Consider proactive compression      |
+| Agent repeats earlier suggestions     | Context is saturated — compress now |
+| User says "we already discussed this" | Compress immediately                |
+| Switching to a new phase of work      | Compress the completed phase        |
+| Large tool output (500+ lines)        | Micro-compact the output            |
 
 ---
 
@@ -81,21 +81,25 @@ Full session summary for long-running work:
 ## Session Checkpoint (Turn 35)
 
 ### Completed
+
 - [x] Researched auth system (8 files, JWT flow mapped)
 - [x] Fixed token expiry bug in jwt.ts:45
 - [x] Added edge case test in jwt.test.ts
 - [x] Verified: all 42 tests passing
 
 ### In Progress
+
 - [ ] Update API documentation
 - [ ] Review related middleware
 
 ### Key Decisions
+
 1. Keep httpOnly cookies (not localStorage) for token storage
 2. Use `<=` for expiry check to include exact-moment expiry
 3. Add 5-minute grace period for clock skew
 
 ### Files Modified
+
 - src/auth/jwt.ts (line 45: comparison fix)
 - tests/auth/jwt.test.ts (added 3 edge case tests)
 ```
@@ -105,6 +109,7 @@ Full session summary for long-running work:
 ## Compression Protocol
 
 ### Step 1: Identify Completed Phases
+
 ```
 What work is DONE and won't be revisited?
 → Research findings already synthesized
@@ -113,6 +118,7 @@ What work is DONE and won't be revisited?
 ```
 
 ### Step 2: Extract Key Information
+
 ```
 From the completed phase, preserve:
 ✅ Decisions made and WHY
@@ -128,6 +134,7 @@ Discard:
 ```
 
 ### Step 3: Write Summary
+
 ```
 Use the Phase Summary format above.
 Keep to 100-300 tokens per completed phase.

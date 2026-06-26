@@ -17,7 +17,7 @@ interface NavItem {
 }
 
 const items: NavItem[] = [
-  { label: "Simulation", icon: Activity, active: true },
+  { label: "Simulation", icon: Activity },
   { label: "Network", icon: Network },
   { label: "Agents", icon: Bot },
   { label: "Timeline", icon: Clock },
@@ -26,7 +26,15 @@ const items: NavItem[] = [
   { label: "Settings", icon: Settings },
 ];
 
-export function AppSidebar() {
+export function AppSidebar({
+  activeTab,
+  onTabChange,
+  onConfigureClick,
+}: {
+  activeTab: string;
+  onTabChange: (tab: string) => void;
+  onConfigureClick?: () => void;
+}) {
   return (
     <aside className="flex h-full flex-col border-r border-border bg-surface/40">
       <div className="flex h-14 items-center gap-2.5 border-b border-border px-4">
@@ -35,7 +43,9 @@ export function AppSidebar() {
         </div>
         <div className="leading-tight">
           <div className="text-sm font-semibold tracking-tight text-foreground">CyberArena</div>
-          <div className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Sim Console</div>
+          <div className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            Sim Console
+          </div>
         </div>
       </div>
 
@@ -46,20 +56,25 @@ export function AppSidebar() {
         <ul className="flex flex-col gap-0.5">
           {items.map((it) => {
             const Icon = it.icon;
+            const isActive = it.label.toLowerCase() === activeTab.toLowerCase();
             return (
               <li key={it.label}>
                 <button
                   type="button"
+                  onClick={() => {
+                    onTabChange(it.label);
+                    if (it.label === "Settings") onConfigureClick?.();
+                  }}
                   className={[
-                    "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] transition-colors",
-                    it.active
+                    "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] transition-colors cursor-pointer",
+                    isActive
                       ? "bg-primary/10 text-foreground"
                       : "text-muted-foreground hover:bg-surface-2 hover:text-foreground",
                   ].join(" ")}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span className="flex-1 text-left">{it.label}</span>
-                  {it.active && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
+                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
                 </button>
               </li>
             );

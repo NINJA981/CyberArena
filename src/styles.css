@@ -51,31 +51,31 @@
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 12px;
 
-  --background: #09090b;
-  --surface: #111827;
-  --surface-2: #1a2233;
-  --foreground: #e5e7eb;
-  --muted-foreground: #8b95a7;
-  --border: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.12);
+  --background: #08080c;
+  --surface: #0f0f13;
+  --surface-2: #16161f;
+  --foreground: #ffffff;
+  --muted-foreground: #80808a;
+  --border: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.1);
 
-  --primary: #3b82f6;
-  --primary-foreground: #ffffff;
-  --danger: #ef4444;
-  --success: #22c55e;
-  --warning: #f59e0b;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --danger: #ff453a;
+  --success: #32d74b;
+  --warning: #ffd60a;
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #111827;
-  --surface-2: #1a2233;
-  --foreground: #e5e7eb;
-  --muted-foreground: #8b95a7;
-  --border: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.12);
+  --background: #08080c;
+  --surface: #0f0f13;
+  --surface-2: #16161f;
+  --foreground: #ffffff;
+  --muted-foreground: #80808a;
+  --border: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.1);
 }
 
 @layer base {
@@ -97,23 +97,49 @@
 }
 
 @keyframes pulse-node {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.15); }
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
 }
 @keyframes dash-flow {
-  to { stroke-dashoffset: -24; }
+  to {
+    stroke-dashoffset: -24;
+  }
 }
 @keyframes stream-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes tick-in {
-  from { opacity: 0; transform: translateY(4px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 @keyframes soft-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ring) 0%, transparent); }
-  50% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 18%, transparent); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--ring) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 18%, transparent);
+  }
 }
 
 @utility node-pulse {
@@ -131,6 +157,14 @@
 }
 
 /* Scrollbars */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

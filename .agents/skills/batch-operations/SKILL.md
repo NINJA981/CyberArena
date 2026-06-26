@@ -13,6 +13,7 @@ effort: medium
 ## When to Use
 
 ✅ **Good for:**
+
 - Renaming a function/component across all files that use it
 - Adding an import to every file in a directory
 - Updating version numbers across package files
@@ -21,6 +22,7 @@ effort: medium
 - Adding/removing a field from all similar data structures
 
 ❌ **Not for:**
+
 - Single-file edits (use direct editing)
 - Unique changes per file (handle individually)
 - Changes that need per-file judgment (use an agent per domain)
@@ -30,6 +32,7 @@ effort: medium
 ## Batch Operation Protocol
 
 ### Step 1: Define the Pattern
+
 ```
 What:     [exact text/pattern to find]
 Replace:  [exact replacement text]
@@ -38,6 +41,7 @@ Exclude:  [files to skip, e.g., "**/*.test.tsx"]
 ```
 
 ### Step 2: Preview Before Executing
+
 ```bash
 # Find all affected files FIRST
 grep -rl "oldPattern" src/ --include="*.ts"
@@ -54,6 +58,7 @@ grep -rn "oldPattern" src/ --include="*.ts"
 ### Step 3: Execute the Batch
 
 For text replacements:
+
 ```bash
 # On Linux/macOS
 find src -name "*.ts" -exec sed -i 's/oldPattern/newPattern/g' {} +
@@ -64,10 +69,12 @@ Get-ChildItem -Path src -Recurse -Filter *.ts |
 ```
 
 For structural changes (adding imports, wrapping code):
+
 - Use the Edit tool on each file
 - Process files in a consistent order (alphabetical or by dependency)
 
 ### Step 4: Verify the Batch
+
 ```bash
 # Confirm no missed instances
 grep -rl "oldPattern" src/ --include="*.ts"
@@ -85,14 +92,14 @@ npm run build
 
 ## Common Batch Patterns
 
-| Operation | Command Pattern |
-|---|---|
-| **Rename import** | Find all `import { X }` → replace with `import { Y }` |
-| **Update version** | Find `"version": "1.0"` → replace across all package.json |
-| **Add export** | Append `export { X }` to all index files |
-| **Remove deprecated** | Find `deprecatedFn()` → replace with `newFn()` |
-| **Add header** | Prepend license header to all source files |
-| **Type migration** | Find `interface X` → replace with `type X =` |
+| Operation             | Command Pattern                                           |
+| --------------------- | --------------------------------------------------------- |
+| **Rename import**     | Find all `import { X }` → replace with `import { Y }`     |
+| **Update version**    | Find `"version": "1.0"` → replace across all package.json |
+| **Add export**        | Append `export { X }` to all index files                  |
+| **Remove deprecated** | Find `deprecatedFn()` → replace with `newFn()`            |
+| **Add header**        | Prepend license header to all source files                |
+| **Type migration**    | Find `interface X` → replace with `type X =`              |
 
 ---
 

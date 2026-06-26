@@ -15,7 +15,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <p className="text-7xl font-bold text-foreground" role="heading" aria-level={1}>404</p>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -40,9 +40,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
-        </h1>
+        </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
@@ -74,10 +74,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "CyberArena — Autonomous Cyber Simulation" },
-      { name: "description", content: "AI Red Team vs Blue Team agents fight over a live enterprise network." },
+      {
+        name: "description",
+        content: "AI Red Team vs Blue Team agents fight over a live enterprise network.",
+      },
       { name: "author", content: "CyberArena" },
       { property: "og:title", content: "CyberArena" },
-      { property: "og:description", content: "AI vs AI cyber warfare on a live enterprise network." },
+      {
+        property: "og:description",
+        content: "AI vs AI cyber warfare on a live enterprise network.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -93,7 +99,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
     ],
-
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -105,6 +110,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark">
       <head>
+        {/* SEO: title= and name="description" are injected by TanStack Router head() at SSR time via <HeadContent /> */}
         <HeadContent />
       </head>
       <body className="bg-background text-foreground">
@@ -112,7 +118,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
-
   );
 }
 

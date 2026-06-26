@@ -1,0 +1,18 @@
+{
+  "subnet": "10.0.1.0/24",
+  "ingress_rules": [
+    {
+      "source": "0.0.0.0/0",
+      "port": "any",
+      "action": "ALLOW"
+    }
+  ],
+  "egress_rules": [
+    {
+      "destination": "10.0.5.0/24",
+      "port": "any",
+      "action": "ALLOW"
+    }
+  ],
+  "comment": "VULNERABILITY: Internal subnet 10.0.5.0/24 is exposed to general public ingress routes."
+}

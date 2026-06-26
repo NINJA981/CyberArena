@@ -21,7 +21,7 @@ const statusLabel: Record<SimNode["status"], string> = {
   recovering: "Recovering",
 };
 
-export function NetworkTopology() {
+export function NetworkTopology({ onNodeClick }: { onNodeClick?: (id: string) => void }) {
   const sim = useSimulation();
   const [hover, setHover] = useState<string | null>(null);
 
@@ -48,11 +48,15 @@ export function NetworkTopology() {
   }, [sim.activeEdges]);
 
   return (
-    <div className="relative h-full w-full overflow-auto rounded-2xl border border-border bg-surface/40">
-      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface/80 px-4 py-2 backdrop-blur">
+    <div className="relative h-full w-full overflow-auto rounded-2xl border border-border bg-surface/20 shadow-sm">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface/40 px-4 py-3 backdrop-blur">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Network Topology</span>
-          <span className="text-[11px] text-foreground">enterprise · 11 assets · 3 tiers</span>
+          <span className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80 font-mono">
+            Network Topology
+          </span>
+          <span className="text-[11px] text-muted-foreground/70 font-mono">
+            enterprise · 11 assets · 3 tiers
+          </span>
         </div>
         <Legend />
       </div>
@@ -72,12 +76,19 @@ export function NetworkTopology() {
           const team = activeSet.get(activeKey(e.from, e.to));
           const isHover = hover && (hover === e.from || hover === e.to);
           const baseStroke = isHover ? "var(--border-strong)" : "var(--border)";
-          const stroke = team === "red" ? "var(--danger)" : team === "blue" ? "var(--primary)" : baseStroke;
+          const stroke =
+            team === "red" ? "var(--danger)" : team === "blue" ? "var(--primary)" : baseStroke;
           return (
             <g key={`${e.from}-${e.to}`}>
               <path d={d} fill="none" stroke={baseStroke} strokeWidth={1} />
               {team && (
-                <path d={d} fill="none" stroke={stroke} strokeWidth={1.75} className="flow-dashed" />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={stroke}
+                  strokeWidth={1.75}
+                  className="flow-dashed"
+                />
               )}
               {/* hidden midpoint for any future tooltips */}
               <circle cx={mx} cy={(y1 + y2) / 2} r={0} />
@@ -90,12 +101,14 @@ export function NetworkTopology() {
           const p = layout.positions.get(n.id)!;
           const color = statusColor[n.status];
           const isHover = hover === n.id;
+          const isFiltered = sim.filteredNodeId === n.id;
           return (
             <g
               key={n.id}
               transform={`translate(${p.x} ${p.y})`}
               onMouseEnter={() => setHover(n.id)}
               onMouseLeave={() => setHover(null)}
+              onClick={() => onNodeClick?.(n.id)}
               style={{ cursor: "pointer" }}
             >
               <rect
@@ -103,8 +116,9 @@ export function NetworkTopology() {
                 height={NODE_H}
                 rx={12}
                 fill="var(--surface)"
-                stroke={isHover ? color : "var(--border-strong)"}
-                strokeWidth={isHover ? 1.5 : 1}
+                stroke={isFiltered ? "var(--primary)" : isHover ? color : "var(--border-strong)"}
+                strokeWidth={isFiltered ? 2.5 : isHover ? 1.5 : 1}
+                className={isFiltered ? "animate-pulse" : ""}
               />
               {/* status accent bar */}
               <rect x={0} y={0} width={3} height={NODE_H} rx={2} fill={color} />
@@ -114,6 +128,23 @@ export function NetworkTopology() {
               )}
               {n.status === "healthy" && (
                 <circle cx={NODE_W - 12} cy={12} r={3} fill={color} opacity={0.7} />
+              )}
+
+              {/* Active protections indicator (Shield Badge) */}
+              {n.activeProtections.length > 0 && (
+                <g transform={`translate(${NODE_W - 32}, 6)`}>
+                  <path
+                    d="M 0,0 L 7,-2.5 L 14,0 L 14,4.5 C 14,9 7,11.5 7,11.5 C 7,11.5 0,9 0,4.5 Z"
+                    fill="none"
+                    stroke="var(--primary)"
+                    strokeWidth={1}
+                  />
+                  <path
+                    d="M 1.5,1.2 L 7,-0.8 L 12.5,1.2 L 12.5,4.5 C 12.5,7.7 7,10.2 7,10.2 C 7,10.2 1.5,7.7 1.5,4.5 Z"
+                    fill="var(--primary)"
+                    opacity={0.5}
+                  />
+                </g>
               )}
 
               <foreignObject x={10} y={6} width={NODE_W - 20} height={NODE_H - 12}>
@@ -131,7 +162,12 @@ export function NetworkTopology() {
                           className="h-full rounded-full"
                           style={{
                             width: `${n.risk}%`,
-                            background: n.risk >= 60 ? "var(--danger)" : n.risk >= 35 ? "var(--warning)" : "var(--success)",
+                            background:
+                              n.risk >= 60
+                                ? "var(--danger)"
+                                : n.risk >= 35
+                                  ? "var(--warning)"
+                                  : "var(--success)",
                           }}
                         />
                       </div>
@@ -149,9 +185,7 @@ export function NetworkTopology() {
       </svg>
 
       {/* Hover detail */}
-      {hover && (
-        <NodeDetail node={sim.nodes.find((n) => n.id === hover)!} />
-      )}
+      {hover && <NodeDetail node={sim.nodes.find((n) => n.id === hover)!} />}
     </div>
   );
 }
@@ -159,34 +193,43 @@ export function NetworkTopology() {
 function NodeDetail({ node }: { node: SimNode }) {
   const color = statusColor[node.status];
   return (
-    <div className="pointer-events-none absolute bottom-3 left-3 w-72 rounded-xl border border-border bg-surface/95 p-3 shadow-lg backdrop-blur stream-in">
+    <div className="pointer-events-none absolute bottom-4 left-4 w-72 rounded-xl border border-border bg-surface-2/95 p-4 shadow-xl backdrop-blur-md stream-in">
       <div className="flex items-center justify-between">
         <div>
           <div className="font-mono text-[12px] font-medium text-foreground">{node.hostname}</div>
-          <div className="text-[10px] text-muted-foreground">{node.os} · {node.owner}</div>
+          <div className="text-[10px] text-muted-foreground/80 mt-0.5">
+            {node.os} · {node.owner}
+          </div>
         </div>
         <span
-          className="rounded-md border px-1.5 py-0.5 text-[10px] font-medium"
-          style={{ color, borderColor: `${color}55`, background: `${color}14` }}
+          className="rounded px-1.5 py-0.5 text-[9px] font-mono font-medium"
+          style={{ color, borderColor: `${color}33`, background: `${color}0d`, borderWidth: "1px" }}
         >
           {statusLabel[node.status]}
         </span>
       </div>
-      <div className="mt-2 flex flex-wrap gap-1">
+      <div className="mt-2.5 flex flex-wrap gap-1">
         {node.services.map((s) => (
-          <span key={s} className="rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+          <span
+            key={s}
+            className="rounded border border-border bg-surface/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground/85"
+          >
             {s}
           </span>
         ))}
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-2 text-[10px]">
-        <div className="rounded border border-border bg-surface p-1.5">
-          <div className="text-muted-foreground">Risk</div>
-          <div className="font-mono text-foreground">{node.risk}</div>
+      <div className="mt-2.5 grid grid-cols-2 gap-2 text-[10px]">
+        <div className="rounded border border-border bg-surface/40 p-2">
+          <div className="text-muted-foreground/75 font-mono text-[9px]">Risk</div>
+          <div className="font-mono text-foreground font-semibold text-[11px] mt-0.5">
+            {node.risk}
+          </div>
         </div>
-        <div className="rounded border border-border bg-surface p-1.5">
-          <div className="text-muted-foreground">Health</div>
-          <div className="font-mono text-foreground">{node.health}%</div>
+        <div className="rounded border border-border bg-surface/40 p-2">
+          <div className="text-muted-foreground/75 font-mono text-[9px]">Health</div>
+          <div className="font-mono text-foreground font-semibold text-[11px] mt-0.5">
+            {node.health}%
+          </div>
         </div>
       </div>
     </div>
@@ -201,11 +244,11 @@ function Legend() {
     { label: "Recovering", color: "var(--primary)" },
   ];
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3.5">
       {items.map((i) => (
         <div key={i.label} className="flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: i.color }} />
-          <span className="text-[10px] text-muted-foreground">{i.label}</span>
+          <span className="text-[10px] font-mono text-muted-foreground/75">{i.label}</span>
         </div>
       ))}
     </div>

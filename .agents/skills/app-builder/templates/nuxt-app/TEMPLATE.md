@@ -9,16 +9,16 @@ description: Nuxt 4 full-stack template. Vue 3, Pinia, Tailwind v4, Prisma.
 
 ## Tech Stack
 
-| Component | Technology | Version / Notes |
-|-----------|------------|-----------------|
-| Framework | Nuxt | v4+ (app/ srcDir structure) |
-| UI Engine | Vue | v3 (stable) |
-| Language | TypeScript | v5+ (Strict Mode) |
-| State | Pinia | v3+ (setup store syntax) |
-| Database | PostgreSQL | Prisma ORM |
-| Styling | Tailwind CSS | v4 (@tailwindcss/vite plugin) |
-| UI Lib | Nuxt UI | v3 (Tailwind v4 native) |
-| Validation | Zod | Schema validation |
+| Component  | Technology   | Version / Notes               |
+| ---------- | ------------ | ----------------------------- |
+| Framework  | Nuxt         | v4+ (app/ srcDir structure)   |
+| UI Engine  | Vue          | v3 (stable)                   |
+| Language   | TypeScript   | v5+ (Strict Mode)             |
+| State      | Pinia        | v3+ (setup store syntax)      |
+| Database   | PostgreSQL   | Prisma ORM                    |
+| Styling    | Tailwind CSS | v4 (@tailwindcss/vite plugin) |
+| UI Lib     | Nuxt UI      | v3 (Tailwind v4 native)       |
+| Validation | Zod          | Schema validation             |
 
 ---
 
@@ -56,54 +56,59 @@ project-name/
 
 ## Key Concepts (2026)
 
-| Concept | Description |
-|---------|-------------|
-| **app/ srcDir** | Client code lives under `app/`, cleanly separated from `server/` and config |
-| **shared/** | Isomorphic code (types, Zod validators) usable in both Vue app and Nitro server |
-| **Server Engine** | Nitro-based; API routes in `server/api/`, Prisma client in `server/utils/` |
-| **Tailwind v4** | CSS-first config; theme lives in CSS via `@theme`, no `tailwind.config.js` |
-| **Vapor Mode** | Experimental no-VDOM renderer (not GA in 2026). Opt-in per component via `<script setup vapor>` when shipped |
+| Concept           | Description                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| **app/ srcDir**   | Client code lives under `app/`, cleanly separated from `server/` and config                                  |
+| **shared/**       | Isomorphic code (types, Zod validators) usable in both Vue app and Nitro server                              |
+| **Server Engine** | Nitro-based; API routes in `server/api/`, Prisma client in `server/utils/`                                   |
+| **Tailwind v4**   | CSS-first config; theme lives in CSS via `@theme`, no `tailwind.config.js`                                   |
+| **Vapor Mode**    | Experimental no-VDOM renderer (not GA in 2026). Opt-in per component via `<script setup vapor>` when shipped |
 
 ---
 
 ## Environment Variables
 
-| Variable | Purpose |
-|----------|---------|
-| DATABASE_URL | Prisma connection string (PostgreSQL) |
-| NUXT_PUBLIC_APP_URL | Canonical URL |
-| NUXT_SESSION_PASSWORD | Session encryption key |
+| Variable              | Purpose                               |
+| --------------------- | ------------------------------------- |
+| DATABASE_URL          | Prisma connection string (PostgreSQL) |
+| NUXT_PUBLIC_APP_URL   | Canonical URL                         |
+| NUXT_SESSION_PASSWORD | Session encryption key                |
 
 ---
 
 ## Setup Steps
 
 1. Initialize project:
+
    ```bash
    npx nuxi@latest init my-app
    ```
 
 2. Install core deps:
+
    ```bash
    npm install @pinia/nuxt @prisma/client zod
    npm install -D prisma
    ```
 
 3. Setup Tailwind v4 (first-party Vite plugin, NOT @nuxtjs/tailwindcss):
+
    ```bash
    npm install tailwindcss @tailwindcss/vite
    ```
 
    Add to `nuxt.config.ts`:
+
    ```ts
-   import tailwindcss from '@tailwindcss/vite'
+   import tailwindcss from "@tailwindcss/vite";
    export default defineNuxtConfig({
      vite: { plugins: [tailwindcss()] },
-     css: ['~/assets/css/main.css']
-   })
+     css: ["~/assets/css/main.css"],
+   });
    ```
 
 4. Configure CSS in `app/assets/css/main.css`:
+
    ```css
    @import "tailwindcss";
    @theme {

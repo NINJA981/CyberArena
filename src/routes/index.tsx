@@ -1,70 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppSidebar } from "@/components/cyberarena/AppSidebar";
-import { TopBar } from "@/components/cyberarena/TopBar";
-import { NetworkTopology } from "@/components/cyberarena/NetworkTopology";
-import { AgentFeed } from "@/components/cyberarena/AgentFeed";
-import { Timeline } from "@/components/cyberarena/Timeline";
-import { SummaryPanel } from "@/components/cyberarena/SummaryPanel";
+import { Navbar } from "@/components/landing/Navbar";
+import { HeroSection } from "@/components/landing/HeroSection";
+import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
+import { InteractiveShowcaseSection } from "@/components/landing/InteractiveShowcaseSection";
+import { AttackTimelineSection } from "@/components/landing/AttackTimelineSection";
+import { ComparisonSection } from "@/components/landing/ComparisonSection";
+import { ArchitectureSection } from "@/components/landing/ArchitectureSection";
+import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CyberArena — Autonomous Cyber Simulation" },
+      { title: "CyberArena | Interactive Cybersecurity Simulation" },
       {
         name: "description",
         content:
-          "Watch AI Red Team agents attack and Blue Team agents defend a simulated enterprise network in real time.",
-      },
-      { property: "og:title", content: "CyberArena — Autonomous Cyber Simulation" },
-      {
-        property: "og:description",
-        content: "AI vs AI cyber warfare over a live enterprise network. Observe, intervene, replay.",
+          "CyberArena analyzes your GitHub repository, builds a digital twin, and lets you watch autonomous cyber attacks and defensive responses unfold in real time.",
       },
     ],
   }),
-  component: Console,
+  component: LandingPage,
 });
 
-function Console() {
+function LandingPage() {
   return (
-    <div className="h-screen w-screen overflow-hidden bg-background text-foreground">
-      <div
-        className="grid h-full w-full"
-        style={{
-          gridTemplateColumns: "232px minmax(0, 1fr) 376px",
-          gridTemplateRows: "56px minmax(0, 1fr) 168px",
-        }}
-      >
-        {/* Sidebar spans all rows */}
-        <div style={{ gridRow: "1 / span 3" }} className="min-h-0">
-          <AppSidebar />
-        </div>
-
-        {/* TopBar spans center + right */}
-        <div style={{ gridColumn: "2 / span 2" }} className="min-w-0">
-          <TopBar />
-        </div>
-
-        {/* Center: topology */}
-        <div className="min-h-0 min-w-0 p-3">
-          <NetworkTopology />
-        </div>
-
-        {/* Right column splits into agents (top) and summary (bottom) */}
-        <div className="flex min-h-0 min-w-0 flex-col gap-3 p-3 pl-0">
-          <div className="min-h-0 flex-[3]">
-            <AgentFeed />
-          </div>
-          <div className="min-h-0 flex-[2]">
-            <SummaryPanel />
-          </div>
-        </div>
-
-        {/* Timeline spans center + right at bottom */}
-        <div style={{ gridColumn: "2 / span 2" }} className="min-h-0 min-w-0 p-3 pt-0">
-          <Timeline />
-        </div>
-      </div>
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
+      <Navbar />
+      <main>
+        <HeroSection />
+        <HowItWorksSection />
+        <InteractiveShowcaseSection />
+        <AttackTimelineSection />
+        <ComparisonSection />
+        <ArchitectureSection />
+        <FinalCtaSection />
+      </main>
     </div>
   );
 }

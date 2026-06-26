@@ -22,26 +22,29 @@ adds cognitive load. Simplify ruthlessly unless complexity serves a clear purpos
 ## Simplification Checklist
 
 ### 1. Unnecessary Abstractions
-| Smell | Simplification |
-|---|---|
-| Wrapper class that just delegates | Remove wrapper, use the inner class directly |
-| Factory that creates only one type | Replace with direct constructor |
-| Strategy pattern with one strategy | Replace with simple function |
-| Interface with one implementation | Remove interface, use the class |
-| Abstract class with one child | Merge into the child class |
-| Config object for 2 values | Use function parameters |
+
+| Smell                              | Simplification                               |
+| ---------------------------------- | -------------------------------------------- |
+| Wrapper class that just delegates  | Remove wrapper, use the inner class directly |
+| Factory that creates only one type | Replace with direct constructor              |
+| Strategy pattern with one strategy | Replace with simple function                 |
+| Interface with one implementation  | Remove interface, use the class              |
+| Abstract class with one child      | Merge into the child class                   |
+| Config object for 2 values         | Use function parameters                      |
 
 ### 2. Dead Code
-| Smell | Action |
-|---|---|
-| Unused imports | Remove |
-| Unreachable branches | Remove (check tests first) |
-| Commented-out code | Remove (it's in git history) |
-| Unused variables/functions | Remove |
-| TODO comments older than 6 months | Remove or create issue |
-| Feature flags for launched features | Remove flag, keep the code |
+
+| Smell                               | Action                       |
+| ----------------------------------- | ---------------------------- |
+| Unused imports                      | Remove                       |
+| Unreachable branches                | Remove (check tests first)   |
+| Commented-out code                  | Remove (it's in git history) |
+| Unused variables/functions          | Remove                       |
+| TODO comments older than 6 months   | Remove or create issue       |
+| Feature flags for launched features | Remove flag, keep the code   |
 
 ### 3. Deep Nesting
+
 ```javascript
 // ❌ Before: 4 levels deep
 function process(data) {
@@ -49,7 +52,7 @@ function process(data) {
     if (data.items) {
       for (const item of data.items) {
         if (item.active) {
-          doSomething(item)
+          doSomething(item);
         }
       }
     }
@@ -58,29 +61,29 @@ function process(data) {
 
 // ✅ After: Early returns + filter
 function process(data) {
-  if (!data?.items) return
+  if (!data?.items) return;
 
-  data.items
-    .filter(item => item.active)
-    .forEach(doSomething)
+  data.items.filter((item) => item.active).forEach(doSomething);
 }
 ```
 
 ### 4. Over-Parameterized Functions
+
 ```typescript
 // ❌ Before: 8 parameters
-function createUser(name, email, age, role, dept, active, verified, avatar) { }
+function createUser(name, email, age, role, dept, active, verified, avatar) {}
 
 // ✅ After: Object parameter
-function createUser(opts: CreateUserOpts) { }
+function createUser(opts: CreateUserOpts) {}
 ```
 
 ### 5. Premature Optimization
-| Smell | Simplification |
-|---|---|
-| Custom cache for <100 items | Remove cache, measure first |
-| Memoization on cheap functions | Remove memo |
-| Lazy loading for small modules | Use direct import |
+
+| Smell                              | Simplification               |
+| ---------------------------------- | ---------------------------- |
+| Custom cache for <100 items        | Remove cache, measure first  |
+| Memoization on cheap functions     | Remove memo                  |
+| Lazy loading for small modules     | Use direct import            |
 | Complex state machine for 3 states | Use simple if/else or switch |
 
 ---
@@ -88,6 +91,7 @@ function createUser(opts: CreateUserOpts) { }
 ## Simplification Protocol
 
 ### Step 1: Identify Complexity
+
 ```
 - Count nesting levels (target: ≤3)
 - Count function parameters (target: ≤4)
@@ -97,12 +101,15 @@ function createUser(opts: CreateUserOpts) { }
 ```
 
 ### Step 2: Verify Understanding
+
 Before simplifying, ensure you understand:
+
 - What the code does (not what it looks like it does)
 - Why it was written this way (maybe there's a reason)
 - What tests cover it (simplification must not break tests)
 
 ### Step 3: Simplify Incrementally
+
 ```
 1. Remove dead code first (safest)
 2. Flatten nesting with early returns
@@ -112,6 +119,7 @@ Before simplifying, ensure you understand:
 ```
 
 ### Step 4: Verify Behavior Preserved
+
 ```bash
 npm run test    # All existing tests still pass
 npm run build   # Still compiles
@@ -121,11 +129,11 @@ npm run build   # Still compiles
 
 ## When NOT to Simplify
 
-| Situation | Why Keep Complexity |
-|---|---|
+| Situation                     | Why Keep Complexity                            |
+| ----------------------------- | ---------------------------------------------- |
 | Performance-critical hot path | Optimization may look complex but is necessary |
-| Required by framework/library | External constraints |
-| Explicitly requested pattern | User chose this architecture |
-| Will need extension soon | Abstraction prepares for known growth |
+| Required by framework/library | External constraints                           |
+| Explicitly requested pattern  | User chose this architecture                   |
+| Will need extension soon      | Abstraction prepares for known growth          |
 
 > **Ask first:** "This pattern seems over-engineered. Should I simplify it, or is there a reason for the abstraction?"

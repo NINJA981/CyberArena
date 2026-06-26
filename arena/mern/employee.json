@@ -1,0 +1,8 @@
+{
+  "identity": "developer-01",
+  "cached_keys": {
+    "aws_access_key": "AKIAIOSFODNN7EXAMPLE",
+    "aws_secret_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+  },
+  "comment": "VULNERABILITY: AWS credentials leaked in plaintext on developer client disk."
+}

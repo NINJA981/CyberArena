@@ -16,17 +16,18 @@ effort: medium
 
 **Token Impact (illustrative — varies by codebase):**
 
-| Codebase Type | Pattern |
-|---------------|---------|
+| Codebase Type               | Pattern                                                 |
+| --------------------------- | ------------------------------------------------------- |
 | Large monorepo (10K+ files) | Biggest savings — graph reads a small fraction of files |
-| Mid-size app (1-5K files) | Meaningful reduction on multi-file changes |
-| Small project (<200 files) | Little benefit — graph overhead can exceed savings |
+| Mid-size app (1-5K files)   | Meaningful reduction on multi-file changes              |
+| Small project (<200 files)  | Little benefit — graph overhead can exceed savings      |
 
 > **Quality angle:** scoping the AI to the blast radius reduces noise, which tends to improve review focus. Measure on your own repo rather than relying on a fixed multiplier.
 
 ## Bootstrap Protocol (opt-in)
 
 When invoked during `/plan` or standard usage on a mid-to-large project, check whether graph analysis is available before relying on it:
+
 1. **Step 1:** Check if the tool is installed: `Get-Command code-review-graph` (Windows) or `which code-review-graph` (macOS/Linux).
 2. **Step 2:** Check if a `.code-review-graph/` directory exists in the workspace.
 3. **Step 3:** If installed but the index is missing, ask the user before running `code-review-graph build` (it scans the whole project).
@@ -37,6 +38,7 @@ When invoked during `/plan` or standard usage on a mid-to-large project, check w
 ## When to Use vs When to Skip
 
 ### ✅ Install it if:
+
 - Codebase is **500+ files**
 - You make **multi-file changes** with cross-module dependencies
 - You spend **$20+/month** on AI assistant tokens
@@ -44,12 +46,14 @@ When invoked during `/plan` or standard usage on a mid-to-large project, check w
 - You want **better review quality** in addition to cost savings
 
 ### ❌ Skip it if:
+
 - Codebase is **under ~200 files** with isolated single-file changes
 - Heavy use of **dynamic patterns** (reflection, runtime code gen, dynamic imports)
 - You want **zero-maintenance** — the graph needs to stay in sync
 - Team hasn't standardized on an AI coding tool yet
 
 ### ⚠️ Evaluate first if:
+
 - Codebase is **200–500 files** — benchmark before committing
 - Mix of **static and dynamic patterns** — test on representative commits
 
@@ -65,12 +69,14 @@ Layer 4: SERVE    → MCP exposes graph to AI assistants
 ```
 
 ### What the Graph Contains
+
 - **Nodes:** Files, functions, methods, classes, imports, tests
 - **Edges:** "A calls B", "X imports Y", "TestZ covers FunctionW", "ClassA extends ClassB"
 - **Metadata:** Name, type, file path, line range per node
 - **Privacy:** Structural metadata only — NO source code content in the graph
 
 ### Supported Languages (19)
+
 Python, TypeScript, JavaScript, Go, Rust, Java, C#, Ruby, Kotlin, Swift, PHP, C/C++, Vue SFC, Solidity, Dart, R, Perl, Lua, Jupyter/Databricks notebooks.
 
 ---
@@ -78,6 +84,7 @@ Python, TypeScript, JavaScript, Go, Rust, Java, C#, Ruby, Kotlin, Swift, PHP, C/
 ## Installation
 
 ### Prerequisites
+
 - Python 3.9+ (`python3 --version`)
 - pip or pipx installed
 - An MCP-compatible AI client (AG Kit, Claude Code, Cursor, Windsurf, Zed)
@@ -118,10 +125,10 @@ code-review-graph build
 ```
 
 | Codebase Size | Expected Build Time |
-|---------------|---------------------|
-| 500 files | 10–30 seconds |
-| 5,000 files | 2–5 minutes |
-| 27,000 files | 5–10 minutes |
+| ------------- | ------------------- |
+| 500 files     | 10–30 seconds       |
+| 5,000 files   | 2–5 minutes         |
+| 27,000 files  | 5–10 minutes        |
 
 ### Step 4: Enable Watch Mode (Recommended)
 
@@ -203,6 +210,7 @@ code-review-graph detect-changes
 ```
 
 Scores each uncommitted change by risk level:
+
 - Number of dependents
 - Test coverage gaps
 - Whether changed functions are on critical paths
@@ -232,6 +240,7 @@ code-review-graph visualize
 ```
 
 Generates interactive visualization showing module clusters using community detection (Leiden algorithm). Useful for:
+
 - Onboarding new contributors
 - Identifying architectural drift
 - Spotting overly-coupled modules
@@ -248,26 +257,26 @@ Generates markdown wiki of codebase structure — every module, its public API, 
 
 ## Known Limitations
 
-| Limitation | Impact | Mitigation |
-|-----------|--------|------------|
-| **Dynamic imports** (`require(variable)`, `import(buildPath())`) | Dependencies invisible to parser | Manually note in `.code-review-graphignore` or accept over-prediction |
-| **Reflection-based calls** (Django signals, `getattr()`, Java reflection) | Missed edges in graph | Serena (LSP-based) is better for these codebases |
-| **Runtime-generated code** (`eval`, template engines) | Not parseable at static time | Accept limitation or exclude from graph |
-| **Cross-language boundaries** (Python calling TypeScript API) | No edges between language runtimes | Use multi-repo registration as partial workaround |
-| **Stale graph** (without watch mode) | Claude queries outdated relationships | Always run `code-review-graph update` before tasks, or use watch mode |
-| **TypeScript path aliases** (`@/components/...`) | May require tsconfig resolution config | Check `tsconfig_resolver.py` handles your setup |
+| Limitation                                                                | Impact                                 | Mitigation                                                            |
+| ------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------- |
+| **Dynamic imports** (`require(variable)`, `import(buildPath())`)          | Dependencies invisible to parser       | Manually note in `.code-review-graphignore` or accept over-prediction |
+| **Reflection-based calls** (Django signals, `getattr()`, Java reflection) | Missed edges in graph                  | Serena (LSP-based) is better for these codebases                      |
+| **Runtime-generated code** (`eval`, template engines)                     | Not parseable at static time           | Accept limitation or exclude from graph                               |
+| **Cross-language boundaries** (Python calling TypeScript API)             | No edges between language runtimes     | Use multi-repo registration as partial workaround                     |
+| **Stale graph** (without watch mode)                                      | Claude queries outdated relationships  | Always run `code-review-graph update` before tasks, or use watch mode |
+| **TypeScript path aliases** (`@/components/...`)                          | May require tsconfig resolution config | Check `tsconfig_resolver.py` handles your setup                       |
 
 ---
 
 ## Alternatives Comparison
 
-| Tool | Approach | Pros | Cons | Best For |
-|------|----------|------|------|----------|
-| **code-review-graph** | Tree-sitter + SQLite | Fast, 19 languages, local, no deps | Static analysis only | General use, large codebases |
-| **Claudette** | Go rewrite | Single binary, no Python | Fewer languages, simpler | Python-averse teams |
-| **Serena** | LSP-based | Deep semantic precision, type resolution | Heavy setup, slower | Polymorphism-heavy codebases |
-| **code-graph-rag** | RAG + vector search | Natural language queries | Complex setup | Codebase exploration |
-| **Native IDE context** | Editor built-in | Zero setup | No explicit blast radius | Simple projects |
+| Tool                   | Approach             | Pros                                     | Cons                     | Best For                     |
+| ---------------------- | -------------------- | ---------------------------------------- | ------------------------ | ---------------------------- |
+| **code-review-graph**  | Tree-sitter + SQLite | Fast, 19 languages, local, no deps       | Static analysis only     | General use, large codebases |
+| **Claudette**          | Go rewrite           | Single binary, no Python                 | Fewer languages, simpler | Python-averse teams          |
+| **Serena**             | LSP-based            | Deep semantic precision, type resolution | Heavy setup, slower      | Polymorphism-heavy codebases |
+| **code-graph-rag**     | RAG + vector search  | Natural language queries                 | Complex setup            | Codebase exploration         |
+| **Native IDE context** | Editor built-in      | Zero setup                               | No explicit blast radius | Simple projects              |
 
 ---
 
@@ -275,12 +284,12 @@ Generates markdown wiki of codebase structure — every module, its public API, 
 
 ### Complementary Skills
 
-| AG Kit Skill | How It Complements |
-|-------------------|--------------------|
+| AG Kit Skill          | How It Complements                                                |
+| --------------------- | ----------------------------------------------------------------- |
 | `context-compression` | Graph reduces input context; compression reduces output verbosity |
-| `coordinator-mode` | Graph-aware workers can be dispatched with precise file lists |
-| `verify-changes` | After graph-informed review, verify changes via execution |
-| `batch-operations` | Graph's blast radius informs which files need batch updates |
+| `coordinator-mode`    | Graph-aware workers can be dispatched with precise file lists     |
+| `verify-changes`      | After graph-informed review, verify changes via execution         |
+| `batch-operations`    | Graph's blast radius informs which files need batch updates       |
 
 ### Recommended Session Architecture
 

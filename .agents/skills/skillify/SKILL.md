@@ -13,12 +13,14 @@ effort: low
 ## When to Skillify
 
 ✅ **Good candidates:**
+
 - You've seen the user ask for the same type of work 3+ times
 - A workflow involves 5+ consistent steps
 - The pattern works across different projects
 - Other agents could benefit from this knowledge
 
 ❌ **Bad candidates:**
+
 - One-off tasks (just do them)
 - Project-specific hacks (use memory instead)
 - Already covered by existing skills (check first)
@@ -28,6 +30,7 @@ effort: low
 ## Skill Creation Protocol
 
 ### Step 1: Identify the Pattern
+
 ```
 What triggers this workflow? (user says X, file type Y, domain Z)
 What steps are always the same?
@@ -53,32 +56,41 @@ effort: [low | medium | high]
 > [One-line philosophy or principle]
 
 ## Overview
+
 [2-3 sentences explaining what this skill enables]
 
 ## When to Use
+
 ✅ Good for: [list]
 ❌ Not for: [list]
 
 ## Protocol
+
 ### Step 1: [First Action]
+
 [Instructions]
 
 ### Step 2: [Second Action]
+
 [Instructions]
 
 ### Step N: [Verification]
+
 [How to verify the skill worked correctly]
 
 ## Best Practices
+
 [3-5 key rules]
 ```
 
 ### Step 3: Place the Skill
+
 ```
 .agents/skills/[skill-name]/SKILL.md
 ```
 
 ### Step 4: Verify
+
 - [ ] Frontmatter has all required fields (name, description, when_to_use)
 - [ ] `when_to_use` clearly defines triggers AND exclusions
 - [ ] Steps are actionable, not vague
@@ -88,13 +100,14 @@ effort: [low | medium | high]
 
 ## Naming Conventions
 
-| Pattern | Skill Name | Example |
-|---|---|---|
-| Action-based | `[verb]-[noun]` | `verify-changes`, `batch-operations` |
-| Domain-based | `[domain]-[aspect]` | `database-design`, `api-patterns` |
-| Tool-based | `[tool]-patterns` | `tailwind-patterns`, `prisma-expert` |
+| Pattern      | Skill Name          | Example                              |
+| ------------ | ------------------- | ------------------------------------ |
+| Action-based | `[verb]-[noun]`     | `verify-changes`, `batch-operations` |
+| Domain-based | `[domain]-[aspect]` | `database-design`, `api-patterns`    |
+| Tool-based   | `[tool]-patterns`   | `tailwind-patterns`, `prisma-expert` |
 
 **Rules:**
+
 - kebab-case only
 - 2-3 words maximum
 - Descriptive, not clever
@@ -106,10 +119,10 @@ effort: [low | medium | high]
 
 Before finalizing a new skill:
 
-| Check | Criteria |
-|---|---|
-| **Uniqueness** | No existing skill covers this (grep `.agents/skills/`) |
-| **Reusability** | Useful across multiple projects, not just one |
-| **Completeness** | Has overview, when to use, protocol, verification |
-| **Frontmatter** | All required fields present and accurate |
-| **Clarity** | A new agent could follow these instructions cold |
+| Check            | Criteria                                               |
+| ---------------- | ------------------------------------------------------ |
+| **Uniqueness**   | No existing skill covers this (grep `.agents/skills/`) |
+| **Reusability**  | Useful across multiple projects, not just one          |
+| **Completeness** | Has overview, when to use, protocol, verification      |
+| **Frontmatter**  | All required fields present and accurate               |
+| **Clarity**      | A new agent could follow these instructions cold       |

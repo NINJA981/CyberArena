@@ -7,8 +7,8 @@ globs: **/*.{tsx,jsx,vue,svelte,css,scss},**/components/**,**/app/**/page.tsx
 
 > Loaded when touching UI files. Design rules live in the specialist agents, NOT here.
 
-| Task         | Read                            |
-| ------------ | ------------------------------- |
+| Task         | Read                                   |
+| ------------ | -------------------------------------- |
 | Web UI/UX    | `.agents/agent/frontend-specialist.md` |
 | Mobile UI/UX | `.agents/agent/mobile-developer.md`    |
 

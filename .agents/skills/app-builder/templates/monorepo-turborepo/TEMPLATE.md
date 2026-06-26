@@ -9,13 +9,13 @@ description: Turborepo monorepo template principles. pnpm workspaces, shared pac
 
 ## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Build System | Turborepo 2.x |
-| Package Manager | pnpm |
-| Apps | Next.js, Express |
-| Packages | Shared UI, Config, Types, Utils |
-| Language | TypeScript |
+| Component       | Technology                      |
+| --------------- | ------------------------------- |
+| Build System    | Turborepo 2.x                   |
+| Package Manager | pnpm                            |
+| Apps            | Next.js, Express                |
+| Packages        | Shared UI, Config, Types, Utils |
+| Language        | TypeScript                      |
 
 ---
 
@@ -41,13 +41,13 @@ project-name/
 
 ## Key Concepts
 
-| Concept | Description |
-|---------|-------------|
-| Workspaces | Globs declared in `pnpm-workspace.yaml` |
-| Pipeline | `turbo.json` `tasks` graph (NOT `pipeline` — renamed in v2) |
-| Caching | Remote/local task caching |
-| Dependencies | `workspace:*` protocol, `@repo/*` namespace |
-| Env mode | v2 is strict — declare task `env`/`globalEnv` or caching breaks |
+| Concept      | Description                                                     |
+| ------------ | --------------------------------------------------------------- |
+| Workspaces   | Globs declared in `pnpm-workspace.yaml`                         |
+| Pipeline     | `turbo.json` `tasks` graph (NOT `pipeline` — renamed in v2)     |
+| Caching      | Remote/local task caching                                       |
+| Dependencies | `workspace:*` protocol, `@repo/*` namespace                     |
+| Env mode     | v2 is strict — declare task `env`/`globalEnv` or caching breaks |
 
 ---
 
@@ -55,12 +55,12 @@ project-name/
 
 > `tasks` is the v2 key. The `pipeline` key was renamed — migrate with `npx @turbo/codemod rename-pipeline`.
 
-| Task | Depends On |
-|------|------------|
+| Task  | Depends On                  |
+| ----- | --------------------------- |
 | build | ^build (dependencies first) |
-| dev | cache: false, persistent |
-| lint | ^build |
-| test | ^build |
+| dev   | cache: false, persistent    |
+| lint  | ^build                      |
+| test  | ^build                      |
 
 ---
 
@@ -78,12 +78,12 @@ project-name/
 
 ## Common Commands
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Run all apps |
-| `pnpm build` | Build all |
-| `pnpm --filter @name/web dev` | Run specific app |
-| `pnpm --filter @name/web add axios` | Add dep to app |
+| Command                             | Description      |
+| ----------------------------------- | ---------------- |
+| `pnpm dev`                          | Run all apps     |
+| `pnpm build`                        | Build all        |
+| `pnpm --filter @name/web dev`       | Run specific app |
+| `pnpm --filter @name/web add axios` | Add dep to app   |
 
 ---
 

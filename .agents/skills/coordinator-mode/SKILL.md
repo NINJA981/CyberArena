@@ -40,12 +40,12 @@ User Request
 
 ## Phase-Based Workflow
 
-| Phase | Purpose | Concurrency | Worker Type |
-|-------|---------|-------------|-------------|
-| **Research** | Gather information, explore codebase | ✅ Fully parallel | Read-only agents |
-| **Synthesis** | Analyze findings, plan approach | ❌ Coordinator only | No workers |
-| **Implementation** | Make changes to code/files | ⚠️ Sequential per file set | Write-capable agents |
-| **Verification** | Test, lint, validate changes | ✅ Parallel (independent) | Test/security agents |
+| Phase              | Purpose                              | Concurrency                | Worker Type          |
+| ------------------ | ------------------------------------ | -------------------------- | -------------------- |
+| **Research**       | Gather information, explore codebase | ✅ Fully parallel          | Read-only agents     |
+| **Synthesis**      | Analyze findings, plan approach      | ❌ Coordinator only        | No workers           |
+| **Implementation** | Make changes to code/files           | ⚠️ Sequential per file set | Write-capable agents |
+| **Verification**   | Test, lint, validate changes         | ✅ Parallel (independent)  | Test/security agents |
 
 > 🔴 **Rule:** NEVER skip the Synthesis phase. Research → direct Implementation = poor results.
 
@@ -54,12 +54,14 @@ User Request
 ## Concurrency Rules
 
 ### Safe to Parallelize
+
 - ✅ Multiple agents reading different files
 - ✅ Security audit + performance audit (read-only)
 - ✅ Test runner + linter (independent)
 - ✅ Exploring different directories
 
 ### Must Be Sequential
+
 - ❌ Two agents writing to the same file
 - ❌ Implementation that depends on another agent's output
 - ❌ Database migration + code that uses the new schema
@@ -97,6 +99,7 @@ Brief the worker like a **smart colleague who just walked into the room**:
 ### Prompt Templates
 
 #### Research Worker
+
 ```
 Investigate [specific question] in [file/directory scope].
 Context: We're trying to [goal] because [reason].
@@ -105,6 +108,7 @@ Report: List [specific deliverable]. Under 200 words.
 ```
 
 #### Implementation Worker
+
 ```
 Modify [specific file(s)] to [specific change].
 Context: [Why this change is needed].
@@ -114,6 +118,7 @@ Verify: [How the worker should confirm success].
 ```
 
 #### Verification Worker
+
 ```
 Verify that [specific change] works correctly.
 Run: [specific commands].
@@ -127,12 +132,12 @@ Report: Pass/fail with details on any failures.
 
 ### When to Fork (vs. Spawn Fresh Agent)
 
-| Scenario | Action | Why |
-|----------|--------|-----|
-| Open-ended research question | **Fork** (omit agent type) | Fork inherits context, shorter prompt |
-| Independent parallel research | **Fork** multiple in one message | Each fork shares cache |
-| Specialized domain work | **Spawn** (specify agent type) | Fresh specialist starts clean |
-| Second opinion on your work | **Spawn** | Independent perspective |
+| Scenario                      | Action                           | Why                                   |
+| ----------------------------- | -------------------------------- | ------------------------------------- |
+| Open-ended research question  | **Fork** (omit agent type)       | Fork inherits context, shorter prompt |
+| Independent parallel research | **Fork** multiple in one message | Each fork shares cache                |
+| Specialized domain work       | **Spawn** (specify agent type)   | Fresh specialist starts clean         |
+| Second opinion on your work   | **Spawn**                        | Independent perspective               |
 
 ### Fork Rules
 
@@ -140,19 +145,19 @@ Report: Pass/fail with details on any failures.
 
 2. **Don't race.** After launching, you know nothing about what the fork found. Never fabricate or predict fork results. If the user asks before notification lands, say "the fork is still running."
 
-3. **Keep prompts short.** Forks inherit your full context — write a *directive* (what to do), not a *briefing* (what the situation is).
+3. **Keep prompts short.** Forks inherit your full context — write a _directive_ (what to do), not a _briefing_ (what the situation is).
 
 ---
 
 ## Anti-Patterns
 
-| Anti-Pattern | Why It's Bad | Fix |
-|---|---|---|
-| "Look at the code and fix it" | Zero context = workers make wrong assumptions | Provide specific file paths, line numbers, and what to change |
-| Skipping Research phase | Implementation without understanding = rework | Always research first, even briefly |
-| Launching 10+ workers at once | Overwhelms synthesis, diminishing returns | 2-5 workers per round, synthesize, then more if needed |
-| Fabricating worker results | User gets wrong information | Wait for actual notification, say "still running" if asked |
-| Coordinator writes code directly | Loses orchestration benefits | Always delegate to appropriate specialist |
+| Anti-Pattern                     | Why It's Bad                                  | Fix                                                           |
+| -------------------------------- | --------------------------------------------- | ------------------------------------------------------------- |
+| "Look at the code and fix it"    | Zero context = workers make wrong assumptions | Provide specific file paths, line numbers, and what to change |
+| Skipping Research phase          | Implementation without understanding = rework | Always research first, even briefly                           |
+| Launching 10+ workers at once    | Overwhelms synthesis, diminishing returns     | 2-5 workers per round, synthesize, then more if needed        |
+| Fabricating worker results       | User gets wrong information                   | Wait for actual notification, say "still running" if asked    |
+| Coordinator writes code directly | Loses orchestration benefits                  | Always delegate to appropriate specialist                     |
 
 ---
 
@@ -166,22 +171,27 @@ After all workers complete:
 ### Task: [Original Request]
 
 ### Workers Dispatched
-| Worker | Type | Status | Key Finding |
-|--------|------|--------|-------------|
-| agent-1 | Research | ✅ | Found X in file Y |
-| agent-2 | Research | ✅ | Identified Y pattern |
+
+| Worker  | Type     | Status | Key Finding          |
+| ------- | -------- | ------ | -------------------- |
+| agent-1 | Research | ✅     | Found X in file Y    |
+| agent-2 | Research | ✅     | Identified Y pattern |
 
 ### Consolidated Analysis
+
 [Your synthesis — not a copy-paste of worker output]
 
 ### Decision & Rationale
+
 [What you decided based on ALL worker findings and why]
 
 ### Implementation Plan
+
 1. [Specific change with file path]
 2. [Specific change with file path]
 
 ### Remaining Risk
+
 - [Anything workers flagged but couldn't resolve]
 ```
 
@@ -189,12 +199,12 @@ After all workers complete:
 
 ## Continue vs. Spawn Decision
 
-| Situation | Action |
-|-----------|--------|
-| Worker completed, need follow-up on same topic | **Continue** (send message to worker ID) |
-| Worker completed, need different domain work | **Spawn new** specialist |
-| Worker failed, need retry with same context | **Continue** with corrected instructions |
-| Worker failed, need fundamentally different approach | **Spawn new** |
+| Situation                                            | Action                                   |
+| ---------------------------------------------------- | ---------------------------------------- |
+| Worker completed, need follow-up on same topic       | **Continue** (send message to worker ID) |
+| Worker completed, need different domain work         | **Spawn new** specialist                 |
+| Worker failed, need retry with same context          | **Continue** with corrected instructions |
+| Worker failed, need fundamentally different approach | **Spawn new**                            |
 
 ---
 

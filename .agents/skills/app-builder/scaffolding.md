@@ -54,28 +54,28 @@ project-name/
 
 ## Structure Principles
 
-| Principle | Implementation |
-|-----------|----------------|
-| **Thin routes** | `app/` only for routing + layouts, logic lives in `actions/` and `lib/` |
-| **Server/Client separation** | Server-only logic in `lib/dal.ts`, prevents accidental client imports |
-| **Data Access Layer** | `lib/dal.ts` centralizes DB access and returns DTOs for safe reuse |
+| Principle                        | Implementation                                                           |
+| -------------------------------- | ------------------------------------------------------------------------ |
+| **Thin routes**                  | `app/` only for routing + layouts, logic lives in `actions/` and `lib/`  |
+| **Server/Client separation**     | Server-only logic in `lib/dal.ts`, prevents accidental client imports    |
+| **Data Access Layer**            | `lib/dal.ts` centralizes DB access and returns DTOs for safe reuse       |
 | **Mutations via Server Actions** | `actions/` holds Server Actions, called from forms with `useActionState` |
-| **Route groups** | `(groupName)/` for layout sharing without URL impact |
-| **Reusable UI** | `components/ui/` for primitives, `components/forms/` for client forms |
+| **Route groups**                 | `(groupName)/` for layout sharing without URL impact                     |
+| **Reusable UI**                  | `components/ui/` for primitives, `components/forms/` for client forms    |
 
 ---
 
-| File | Purpose |
-|------|---------|
-| `proxy.ts` | Next.js 16 network boundary logic (auth, redirects). Renamed from `middleware.ts`, runs on Node.js runtime |
-| `package.json` | Dependencies |
-| `next.config.ts` | Next.js config (TypeScript) |
-| `tsconfig.json` | TypeScript + path aliases (`@/*`) |
-| `.env.example` | Environment template |
-| `README.md` | Project documentation |
-| `.gitignore` | Git ignore rules |
-| `prisma/schema.prisma` | Database schema |
-| `src/app/globals.css` | Tailwind v4 config via `@theme` (no `tailwind.config.js`) |
+| File                   | Purpose                                                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `proxy.ts`             | Next.js 16 network boundary logic (auth, redirects). Renamed from `middleware.ts`, runs on Node.js runtime |
+| `package.json`         | Dependencies                                                                                               |
+| `next.config.ts`       | Next.js config (TypeScript)                                                                                |
+| `tsconfig.json`        | TypeScript + path aliases (`@/*`)                                                                          |
+| `.env.example`         | Environment template                                                                                       |
+| `README.md`            | Project documentation                                                                                      |
+| `.gitignore`           | Git ignore rules                                                                                           |
+| `prisma/schema.prisma` | Database schema                                                                                            |
+| `src/app/globals.css`  | Tailwind v4 config via `@theme` (no `tailwind.config.js`)                                                  |
 
 ---
 
@@ -98,13 +98,13 @@ project-name/
 
 ## When to Use What
 
-| Need | Location |
-|------|----------|
-| New page/route | `app/(group)/page.tsx` |
-| Reusable button/input | `components/ui/` |
-| Client form | `components/forms/` |
-| Server action (mutation) | `actions/` |
-| Data fetching / DB query | `lib/dal.ts` |
-| Prisma client | `lib/db.ts` |
-| Helper function | `lib/utils.ts` |
-| Auth / redirect logic | `proxy.ts` |
+| Need                     | Location               |
+| ------------------------ | ---------------------- |
+| New page/route           | `app/(group)/page.tsx` |
+| Reusable button/input    | `components/ui/`       |
+| Client form              | `components/forms/`    |
+| Server action (mutation) | `actions/`             |
+| Data fetching / DB query | `lib/dal.ts`           |
+| Prisma client            | `lib/db.ts`            |
+| Helper function          | `lib/utils.ts`         |
+| Auth / redirect logic    | `proxy.ts`             |

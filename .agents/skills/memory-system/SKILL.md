@@ -37,31 +37,37 @@ The Memory System provides **persistent, searchable memory** that survives acros
 The index is a **lightweight pointer file** — short entries that reference topic files for details.
 
 **Rules:**
+
 - Maximum **200 lines** total
 - Each entry: **~150 characters max**
 - Format: `- [type] summary → topic-file.md`
 - Types: `[user]` `[feedback]` `[project]` `[reference]`
 
 **Example:**
+
 ```markdown
 # Memory Index
 
 ## User
+
 - [user] Prefers dark mode, uses Windows 11, PowerShell → user-preferences.md
 - [user] Senior DevOps engineer, 8 years experience → user-preferences.md
 - [user] Primary language: English, sometimes Turkish → user-preferences.md
 
 ## Project
+
 - [project] Always use bun instead of npm → project-conventions.md
 - [project] Tailwind v4 preferred, no v3 → tech-decisions.md
 - [project] No purple/violet colors in UI → project-conventions.md
 
 ## Feedback
+
 - [feedback] User likes concise responses, no filler → feedback-history.md
 - [feedback] User dislikes verbose explanations → feedback-history.md
 - [feedback] User prefers tables over bullet lists → feedback-history.md
 
 ## Reference
+
 - [reference] Squid proxy runs on port 3128 → infrastructure-notes.md
 - [reference] Git workflow: feature branches → main → project-conventions.md
 ```
@@ -82,12 +88,14 @@ updated: 2026-04-01
 # User Preferences
 
 ## Development Environment
+
 - OS: Windows 11
 - Shell: PowerShell
 - Editor: Cursor / Windsurf
 - Package Manager: bun (NOT npm)
 
 ## Communication Style
+
 - Prefers concise responses
 - Likes tables for comparisons
 - Dislikes verbose explanations
@@ -97,25 +105,25 @@ updated: 2026-04-01
 
 ## Memory Taxonomy
 
-| Type | What to Store | Example |
-|------|--------------|---------|
-| **user** | Role, preferences, tools, communication style | "Senior DevOps, prefers dark mode" |
-| **feedback** | What user liked/disliked about agent output | "User said 'too verbose', prefers tables" |
-| **project** | Coding standards, tech choices, conventions | "Use bun not npm, Tailwind v4" |
-| **reference** | Non-sensitive infrastructure notes, public URLs, configs | "Prod API hostname and port" |
+| Type          | What to Store                                            | Example                                   |
+| ------------- | -------------------------------------------------------- | ----------------------------------------- |
+| **user**      | Role, preferences, tools, communication style            | "Senior DevOps, prefers dark mode"        |
+| **feedback**  | What user liked/disliked about agent output              | "User said 'too verbose', prefers tables" |
+| **project**   | Coding standards, tech choices, conventions              | "Use bun not npm, Tailwind v4"            |
+| **reference** | Non-sensitive infrastructure notes, public URLs, configs | "Prod API hostname and port"              |
 
 ---
 
 ## What NOT to Save
 
-| Don't Save | Why |
-|---|---|
+| Don't Save                                                         | Why                                                    |
+| ------------------------------------------------------------------ | ------------------------------------------------------ |
 | Secrets, credentials, tokens, passwords, private keys, or API keys | Memory is persistent and may be shared across sessions |
-| Information derivable from code | Read `package.json` instead of memorizing deps |
-| Temporary debug context | Clutters memory, not useful later |
-| Exact code snippets | Code changes — memory becomes stale |
-| File paths that may move | Use glob patterns or descriptions instead |
-| Entire conversation transcripts | Memory is for distilled insights only |
+| Information derivable from code                                    | Read `package.json` instead of memorizing deps         |
+| Temporary debug context                                            | Clutters memory, not useful later                      |
+| Exact code snippets                                                | Code changes — memory becomes stale                    |
+| File paths that may move                                           | Use glob patterns or descriptions instead              |
+| Entire conversation transcripts                                    | Memory is for distilled insights only                  |
 
 ---
 
@@ -172,10 +180,10 @@ At the start of every session:
 
 ## Memory vs. Plan vs. Task
 
-| Artifact | Purpose | Lifespan | Location |
-|----------|---------|----------|----------|
-| **Memory** | Cross-session knowledge | Permanent until pruned | `.agents/memory/` |
-| **Plan** | Task breakdown for current project | Until project complete | Project root |
-| **Task** | Progress tracker for current session | Until session ends | Artifact directory |
+| Artifact   | Purpose                              | Lifespan               | Location           |
+| ---------- | ------------------------------------ | ---------------------- | ------------------ |
+| **Memory** | Cross-session knowledge              | Permanent until pruned | `.agents/memory/`  |
+| **Plan**   | Task breakdown for current project   | Until project complete | Project root       |
+| **Task**   | Progress tracker for current session | Until session ends     | Artifact directory |
 
 > Memory = what you KNOW. Plan = what you'll DO. Task = what you're DOING NOW.

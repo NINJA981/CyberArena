@@ -45,18 +45,19 @@ RULES:
 
 ## Expected Output
 
-| Deliverable | Location |
-|-------------|----------|
-| Project Plan | `{task-slug}.md` in project root |
-| Task Breakdown | Inside plan file |
-| Agent Assignments | Inside plan file |
-| Verification Checklist | Phase X in plan file |
+| Deliverable            | Location                         |
+| ---------------------- | -------------------------------- |
+| Project Plan           | `{task-slug}.md` in project root |
+| Task Breakdown         | Inside plan file                 |
+| Agent Assignments      | Inside plan file                 |
+| Verification Checklist | Phase X in plan file             |
 
 ---
 
 ## After Planning
 
 Tell user:
+
 ```
 [OK] Plan created: {slug}.md in project root
 
@@ -70,13 +71,13 @@ Next steps:
 
 ## Naming Examples
 
-| Request | Plan File |
-|---------|-----------|
+| Request                           | Plan File           |
+| --------------------------------- | ------------------- |
 | `/plan e-commerce site with cart` | `ecommerce-cart.md` |
-| `/plan mobile app for fitness` | `fitness-app.md` |
-| `/plan add dark mode feature` | `dark-mode.md` |
-| `/plan fix authentication bug` | `auth-fix.md` |
-| `/plan SaaS dashboard` | `saas-dashboard.md` |
+| `/plan mobile app for fitness`    | `fitness-app.md`    |
+| `/plan add dark mode feature`     | `dark-mode.md`      |
+| `/plan fix authentication bug`    | `auth-fix.md`       |
+| `/plan SaaS dashboard`            | `saas-dashboard.md` |
 
 ---
 

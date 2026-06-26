@@ -9,14 +9,14 @@ description: Chrome Extension template principles. Manifest V3, React, TypeScrip
 
 ## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Manifest | V3 |
-| UI | React 19 |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Bundler | Vite + CRXJS (@crxjs/vite-plugin v2) |
-| Storage | Chrome Storage API |
+| Component | Technology                           |
+| --------- | ------------------------------------ |
+| Manifest  | V3                                   |
+| UI        | React 19                             |
+| Language  | TypeScript                           |
+| Styling   | Tailwind CSS v4                      |
+| Bundler   | Vite + CRXJS (@crxjs/vite-plugin v2) |
+| Storage   | Chrome Storage API                   |
 
 ---
 
@@ -45,23 +45,23 @@ project-name/
 
 ## Manifest V3 Concepts
 
-| Component | Purpose |
-|-----------|---------|
-| Service Worker | Background processing |
-| Content Scripts | Page injection |
-| Popup | User interface |
-| Options Page | Settings |
+| Component       | Purpose               |
+| --------------- | --------------------- |
+| Service Worker  | Background processing |
+| Content Scripts | Page injection        |
+| Popup           | User interface        |
+| Options Page    | Settings              |
 
 ---
 
 ## Permissions
 
-| Permission | Use |
-|------------|-----|
-| storage | Save user data |
-| activeTab | Current tab access |
-| scripting | Inject scripts |
-| host_permissions | Site access |
+| Permission       | Use                |
+| ---------------- | ------------------ |
+| storage          | Save user data     |
+| activeTab        | Current tab access |
+| scripting        | Inject scripts     |
+| host_permissions | Site access        |
 
 ---
 
@@ -78,12 +78,12 @@ project-name/
 
 ## Development Tips
 
-| Task | Method |
-|------|--------|
-| Debug Popup | Right-click icon → Inspect |
+| Task             | Method                           |
+| ---------------- | -------------------------------- |
+| Debug Popup      | Right-click icon → Inspect       |
 | Debug Background | Extensions page → Service worker |
-| Debug Content | DevTools console on page |
-| Hot Reload | `npm run dev` (CRXJS HMR) |
+| Debug Content    | DevTools console on page         |
+| Hot Reload       | `npm run dev` (CRXJS HMR)        |
 
 ---
 

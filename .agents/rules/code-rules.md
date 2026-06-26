@@ -55,8 +55,8 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 **Trigger:** When the user says "run the final checks", "final checks", "run all the tests", or similar phrases.
 
-| Task Stage       | Command                                            | Purpose                        |
-| ---------------- | -------------------------------------------------- | ------------------------------ |
+| Task Stage       | Command                                             | Purpose                        |
+| ---------------- | --------------------------------------------------- | ------------------------------ |
 | **Manual Audit** | `python .agents/scripts/checklist.py .`             | Priority-based project audit   |
 | **Pre-Deploy**   | `python .agents/scripts/checklist.py . --url <URL>` | Full Suite + Performance + E2E |
 

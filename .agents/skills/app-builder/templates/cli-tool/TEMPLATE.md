@@ -9,14 +9,14 @@ description: Node.js CLI tool template principles. Commander.js, interactive pro
 
 ## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Runtime | Node.js 24 (Krypton LTS) |
-| Language | TypeScript (ESM) |
+| Component     | Technology                            |
+| ------------- | ------------------------------------- |
+| Runtime       | Node.js 24 (Krypton LTS)              |
+| Language      | TypeScript (ESM)                      |
 | CLI Framework | Commander.js (v15, needs Node ≥22.12) |
-| Prompts | @inquirer/prompts (modular) |
-| Output | chalk + ora |
-| Config | cosmiconfig |
+| Prompts       | @inquirer/prompts (modular)           |
+| Output        | chalk + ora                           |
+| Config        | cosmiconfig                           |
 
 ---
 
@@ -38,24 +38,24 @@ project-name/
 
 ## CLI Design Principles
 
-| Principle | Description |
-|-----------|-------------|
-| Subcommands | Group related actions |
-| Options | Flags with defaults |
-| Interactive | Prompts when needed |
-| Non-interactive | Support --yes flags |
+| Principle       | Description           |
+| --------------- | --------------------- |
+| Subcommands     | Group related actions |
+| Options         | Flags with defaults   |
+| Interactive     | Prompts when needed   |
+| Non-interactive | Support --yes flags   |
 
 ---
 
 ## Key Components
 
-| Component | Purpose |
-|-----------|---------|
-| Commander | Command parsing (use a local `new Command()` for testability) |
-| @inquirer/prompts | Modular interactive prompts (`input`, `select`, `confirm`) |
-| Chalk | Colored output |
-| Ora | Spinners/loading |
-| Cosmiconfig | Config file discovery |
+| Component         | Purpose                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| Commander         | Command parsing (use a local `new Command()` for testability) |
+| @inquirer/prompts | Modular interactive prompts (`input`, `select`, `confirm`)    |
+| Chalk             | Colored output                                                |
+| Ora               | Spinners/loading                                              |
+| Cosmiconfig       | Config file discovery                                         |
 
 ---
 

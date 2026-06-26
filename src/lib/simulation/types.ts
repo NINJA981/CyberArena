@@ -12,6 +12,7 @@ export interface SimNode {
   risk: number; // 0..100
   health: number; // 0..100
   status: NodeStatus;
+  activeProtections: string[]; // Track active security controls
 }
 
 export interface SimEdge {
@@ -74,4 +75,18 @@ export interface SimState {
   };
   referee: string;
   scenarioName: string;
+  selectedTemplateId: "mern" | "next-supabase" | "django-postgres";
+  activeFile: string | null;
+  filteredNodeId: string | null;
+  scanResults: ScanResult[];
+  isScanning: boolean;
+}
+
+export interface ScanResult {
+  nodeId: string;
+  filePath: string;
+  secured: boolean;
+  vulnerability: string;
+  fixGuide: string;
+  fileContent: string;
 }

@@ -9,14 +9,14 @@ description: Express.js REST API template principles. TypeScript, Prisma, JWT.
 
 ## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Runtime | Node.js 24 (Krypton LTS) |
-| Framework | Express 5 (stable, default on npm) |
-| Language | TypeScript |
-| Database | PostgreSQL + Prisma |
-| Validation | Zod |
-| Auth | JWT + bcrypt |
+| Component  | Technology                         |
+| ---------- | ---------------------------------- |
+| Runtime    | Node.js 24 (Krypton LTS)           |
+| Framework  | Express 5 (stable, default on npm) |
+| Language   | TypeScript                         |
+| Database   | PostgreSQL + Prisma                |
+| Validation | Zod                                |
+| Auth       | JWT + bcrypt                       |
 
 ---
 
@@ -47,24 +47,24 @@ project-name/
 
 ## Middleware Stack
 
-| Order | Middleware |
-|-------|------------|
-| 1 | helmet (security) |
-| 2 | cors |
-| 3 | compression |
-| 4 | body parsing |
-| 5 | morgan (logging) |
-| 6 | routes |
-| 7 | error handler (last, 4-arg signature) |
+| Order | Middleware                            |
+| ----- | ------------------------------------- |
+| 1     | helmet (security)                     |
+| 2     | cors                                  |
+| 3     | compression                           |
+| 4     | body parsing                          |
+| 5     | morgan (logging)                      |
+| 6     | routes                                |
+| 7     | error handler (last, 4-arg signature) |
 
 ---
 
 ## API Response Format
 
-| Type | Structure |
-|------|-----------|
-| Success | `{ success: true, data: {...} }` |
-| Error | `{ error: "message", details: [...] }` |
+| Type    | Structure                              |
+| ------- | -------------------------------------- |
+| Success | `{ success: true, data: {...} }`       |
+| Error   | `{ error: "message", details: [...] }` |
 
 ---
 
